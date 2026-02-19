@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hey this page is just for bots</title>
+  <!-- i want the page to be "blank" aside from JUST the image (it should be 4:3 to match screenjesus) -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <img id="announce-img" alt="New review posted!" />
+
+  <script>
+    // IF you are screenjesus, you randomly see one of these images, otherwise go to vid.html (in this case)
+    if (navigator.userAgent.includes('Screenjesus')) {
+      const images = [
+        'src/announcements/1.webp',
+        'src/announcements/2.webp',
+        'src/announcements/3.webp'
+      ];
+      document.getElementById('announce-img').src =
+        images[Math.floor(Math.random() * images.length)];
+    } else {
+      // this is neat bc updating this link will be the update that triggers the screenshot
+      window.location.replace('vid.html');
+    }
+  </script>
+</body>
+</html>
